@@ -8,3 +8,7 @@ The uomidentifier problem was fixed in the transform.  The solution was an updat
 
 This is the copy of the updated ncISO XSL: 
 http://www.ngdc.noaa.gov/metadata/published/views/nciso2.0/UnidataDD2MI.xsl
+
+
+
+Solution for issue #4: 52N entries in registry are strange
