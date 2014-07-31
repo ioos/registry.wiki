@@ -41,22 +41,6 @@ There are a couple options for addressing this mismatch.
 3. The Geoportal query can be altered to look for only 'sos' or 'SOS' in the URL to identify it properly for CSW queries. This might result in some URLs accidentally getting tagged as a sensor observation service (e.g. http://sos.noaa.gov/). I think this is the most simple solution, but it may take a little longer to redeploy Geoportal with the new updates.
 If we can get a consensus on the best approach - I can move forward with addressing this however decided.
 
-For reference: Summary of the variety of SOS URL encodings across the IOOS metadata 
-http://sos.aoos.org/sos/sos/json
-http://sos.cencoos.org/sos/sos/kvp?
-http://sos.aoos.org/sos/sos/pox
-http://sos.aoos.org/sos/sos/soap
-http://www.weatherflow.com/sos.pl
-http://www.weatherflow.com/sos.pl?service=SOS&request=GetCapabilities
-http://sos.maracoos.org/stable/sos/wflow44554-agg.ncml
-http://habu.apl.washington.edu/pyws/sos.py?service=SOS&request=GetCapabilities
-http://habu.apl.washington.edu/pyws/sos.py
-http://sdf.ndbc.noaa.gov/sos/server.php
-http://www.neracoos.org/thredds/sos/UMO/DSG/SOS/A01/Aanderaa/HistoricRealtime/Agg.ncml?service=SOS&version=1.0.0&request=GetCapabilities
-http://opendap.co-ops.nos.noaa.gov/ioos-dif-sos/SOS?service=SOS&request=GetCapabilities
-http://opendap.co-ops.nos.noaa.gov/ioos-dif-sos/SOS
-http://oos.soest.hawaii.edu/thredds/sos/hioos/wqb/wqbknagg?service=SOS&version=1.0.0&request=GetCapabilities
-
 The short version of the proposed solution:
 1.	Serve ready-to-use GetCapabilities URLs (not just the service GET root URL), e.g. URLs like
 http://ioossos.axiomalaska.com/52n-sos-ioos-stable/sos/kvp?service=SOS&request=GetCapabilities&AcceptVersions=1.0.0
