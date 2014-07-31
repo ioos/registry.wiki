@@ -11,4 +11,36 @@ http://www.ngdc.noaa.gov/metadata/published/views/nciso2.0/UnidataDD2MI.xsl
 
 
 
-Solution for issue #4: 52N entries in registry are strange
+Solution for issue #4: [52N entries in registry are strange] (https://github.com/ioos/registry/issues/4)
+
+The issue: When using CSW to query the GeoPortal, whenever an IOOS 52N instance comes back, I get these url patterns in the references:
+
+[{'scheme': 'urn:x-esri:specification:ServiceType:distribution:url',
+  'url': 'http://sos.aoos.org/sos/sos/json http://sos.aoos.org/sos/sos/pox http://sos.aoos.org/sos/sos/soap?service=SOS&request=GetCapabilities'},
+{'scheme': 'urn:x-esri:specification:ServiceType:distribution:url',
+  'url': 'http://sos.aoos.org/sos/sos/kvp??service=SOS&request=GetCapabilities'},
+{'scheme': 'urn:x-esri:specification:ServiceType:sos:url',
+  'url': 'http://sos.aoos.org/sos/sos/json http://sos.aoos.org/sos/sos/pox http://sos.aoos.org/sos/sos/soap?service=SOS&request=GetCapabilities'},
+{'scheme': 'urn:x-esri:specification:ServiceType:sos:url',
+  'url': 'http://sos.aoos.org/sos/sos/kvp??service=SOS&request=GetCapabilities'}]
+
+Can anyone shed some light on why this happens? A URL with three space-separated URLs in it (is this expected?) and then the URL with the double ‘?’ character - which if visited will give you "The value for the parameter 'service' is missing in the request!” (because it thinks the second ‘?’ is part of the query-arg).
+
+Solutions for fixing (Option #1):  
+@daf @amilan17 Looks like this still needs to be resolved (see #20). Browsing the catalog, it looks like for WMS endpoints only a full GetCapabilities URL is being provided, so should the same happen for SOS resources? In other words, the SOS harvesting process would produce a single KVP GetCapabilitesurn:x-esri:specification:ServiceType:sos:url?
+
+[{'scheme': 'urn:x-esri:specification:ServiceType:sos:url',
+'url': 'http://sos.aoos.org/sos/sos/kvp?service=SOS&request=GetCapabilities&acceptVersions=1.0.0'}]
+
+Doing research on SOS URLs and hope to explain what's happening and get your feedback on how to BEST address it.
+1.	The SOS to ISO transform currently does NOT augment or change the original URLs provided.
+2.	The Geoportal query for determining whether a URL is SOS is looking for this string: "service=SOS". If it does not find this string in the URL then the CSW query results identify it as merely a distribution url.
+There are a couple options for addressing this mismatch. 
+1. The original SOS service encodes full URLs, including the string 'service=SOS' and logic in the transform and CSW remain unchanged. This is easiest for me, but maybe more work for you. Does anyone know if the SOS schema allows for that? Or if that is contrary to recommended practices?. 
+2. The transform from SOS to ISO can append SOS URLs with the appropriate values (e.g.'service=SOS&request=GetCapabilities'). This is challenging, because there is a relatively large variety of URL encodings and it is difficult to account for all and may result in other different types of URL errors. I don't think we should do this. 
+3. The Geoportal query can be altered to look for only 'sos' or 'SOS' in the URL to identify it properly for CSW queries. This might result in some URLs accidentally getting tagged as a sensor observation service (e.g. http://sos.noaa.gov/). I think this is the most simple solution, but it may take a little longer to redeploy Geoportal with the new updates.
+If we can get a consensus on the best approach - I can move forward with addressing this however decided.
+
+
+
+
