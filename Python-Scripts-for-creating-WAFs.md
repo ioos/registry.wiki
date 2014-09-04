@@ -12,7 +12,7 @@ A nice feature of this approach is that both the SOS and OPeNDAP services endpoi
 
 Example of Bash script approach 
 
-#!/bin/bash
+ #!/bin/bash
 for full_cat in http://tds.marine.rutgers.edu/thredds/catalog/roms/espresso/2013_da/avg_Best
 /catalog.xml \
 http://tds.marine.rutgers.edu/thredds/catalog/roms/espresso/2013_da/his_Best/catalog.xml \
