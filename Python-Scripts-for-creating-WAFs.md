@@ -25,7 +25,6 @@ do
 done
 
 
-***
 
 See https://github.com/kwilcox/thredds_crawler#use-case for a script that can be used to harvest ISO files from THREDDS catalogs. Both CeNCOOS and AOOS use something very similar to harvest ISO files into WAFs. There is also a higher level package that uses thredds_crawler internally to harvest THREDDS catalogs: https://github.com/asascience-open/metadown. metadown also supports harvesting from GeoNetwork.
 
