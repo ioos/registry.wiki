@@ -14,3 +14,4 @@ AOOS    | http://thredds.axiomalaska.com/iso/aoos/
 AOOS    | http://thredds.axiomalaska.com/iso/unidata/
 CeNCOOS | http://thredds.axiomalaska.com/iso/cencoos/
 NERACOOS | http://www.neracoos.org/WAF/UMaine/iso/
+NERACOOS | http://www.neracoos.org/WAF/BIO/iso/
