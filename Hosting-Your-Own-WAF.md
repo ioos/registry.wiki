@@ -19,35 +19,35 @@ A standalone version on ncISO was used here rather than a version embedded with 
 The next few paragraphs describe the problems encountered to get the standalone ncISO, run on the command line, to use the modified xsl files https://github.com/pacioos/threddsIso created by John Maurer (PacIOOS) to look for the THREDDS specific tags for services and correctly add the service names.    
 
 Dan’s command line looked like this: 
-
+```
 java -Xms1024m -Xmx1024m -jar ncISO-2.3.jar -xslt /home/madrona/pycsw/metadata/UnidataDD2MI.xsl -ts http://tds.secoora.org/thredds/catalog_platforms.xml -num 1 -depth 20 -iso true -waf /home/madrona/pycsw/metadata/waf/usc
-
+```
 He did not get the correct links in the ISO metadata.  The files in the ncML directory seem to have the appropriate entries, but the correct links in the ISO metadata were not sent back:     
-
+```
     <group name="services">
       <attribute name="opendap_service" value="http://tds.secoora.org/thredds/dodsC/usf.c21.weatherpak.nc" />
       <attribute name="sos_service" value="http://tds.secoora.org/thredds/sos/usf.c21.weatherpak.nc?service=SOS&amp;version=1.0.0&amp;request=GetCapabilities" />
     </group>
-
+```
 In the iso, there are gmd:protocol entries for "http" but nothing else.
 
 Dan’s command line looked like this: 
-
+```
 java -Xms1024m -Xmx1024m -jar ncISO-2.3.jar -xslt /home/madrona/pycsw/metadata/UnidataDD2MI.xsl -ts http://tds.secoora.org/thredds/catalog_platforms.xml -num 1 -depth 20 -iso true -waf /home/madrona/pycsw/metadata/waf/usc
-
+```
 He did not get the correct links in the ISO metadata.  The files in the ncML directory seem to have the appropriate entries, but the correct links in the ISO metadata were not sent back:     
-
+```
     <group name="services">
       <attribute name="opendap_service" value="http://tds.secoora.org/thredds/dodsC/usf.c21.weatherpak.nc" />
       <attribute name="sos_service" value="http://tds.secoora.org/thredds/sos/usf.c21.weatherpak.nc?service=SOS&amp;version=1.0.0&amp;request=GetCapabilities" />
     </group>
-
-In the iso, there are gmd:protocol entries for "http" but nothing else.
+```
+In the iso, there are `gmd:protocol` entries for "http" but nothing else.
 
 With some help from Dave Neufeld, the resultant metadata files were able to be imported into a PyCSW server and produce services.  Dan was able to see OPeNDAP and OGC: WMS from this command line:   
-
+```
 java -Xms1024m -Xmx1024m -jar ncISO-2.3.jar -custom true –xsl UnidataDD2MI.xsl –ts http://tds.secoora.org/thredds/catalog_platforms.xml -num 1 -depth 20 -iso true -waf /home/madrona/pycsw/metadata/waf/usc
-
+```
 The xsl modifications made by John Maurer can be found in github and accomplishes these three things:  
 1) Adds gmd:protocol elements to all service end points (srv:SV_ServiceIdentification) identifying them as either OPeNDAP:OPeNDAP, UNIDATA:NCSS, OGC:WMS, OGC:WCS, or OGC:SOS--the appropriate valids from this list: https://github.com/OSGeo/Cat-Interop/blob/master/LinkPropertyLookupTable2.csv.
 2) Add GCMD Location Keywords from THREDDS catalog metadata: all "geospatialCoverage > name" entries.
